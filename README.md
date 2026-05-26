@@ -238,6 +238,6 @@ The freemium model (basic free, premium paid) is enforced at the Cloud Functions
 
 ---
 
-*This ADR covers the initial architecture for EasyLearning v1. Revisit when monthly active users exceed 50,000 or when a new major feature area (e.g., live study rooms, AI-generated questions) is scoped.*
+*This ADR covers the initial architecture for EasyLearning v1. scoped.*
 
 
