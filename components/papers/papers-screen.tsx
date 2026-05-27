@@ -13,7 +13,19 @@ import { Color, FontFamily } from '@/constants/theme';
 
 type PapersTab = 'questions' | 'downloads';
 
-export function PapersScreen() {
+type PaperLibraryScreenProps = {
+  items: PaperItem[];
+  primaryTabLabel?: string;
+  searchPlaceholder: string;
+  title: string;
+};
+
+export function PaperLibraryScreen({
+  items,
+  primaryTabLabel = 'Questions',
+  searchPlaceholder,
+  title,
+}: PaperLibraryScreenProps) {
   const [activeTab, setActiveTab] = useState<PapersTab>('questions');
   const [downloadedPaperIds, setDownloadedPaperIds] = useState<string[]>([]);
   const [isCategoryFilterActive, setIsCategoryFilterActive] = useState(false);
@@ -25,7 +37,7 @@ export function PapersScreen() {
   const filteredPapers = useMemo(() => {
     const query = search.trim().toLowerCase();
 
-    return paperItems.filter((paper) => {
+    return items.filter((paper) => {
       const isDownloaded = downloadedPaperIds.includes(paper.id);
       const matchesTab = activeTab === 'questions' || isDownloaded;
       const matchesSearch =
@@ -37,7 +49,7 @@ export function PapersScreen() {
 
       return matchesTab && matchesSearch && matchesCategory;
     });
-  }, [activeTab, downloadedPaperIds, isCategoryFilterActive, search]);
+  }, [activeTab, downloadedPaperIds, isCategoryFilterActive, items, search]);
 
   function downloadPaper(paperId: string) {
     setDownloadedPaperIds((current) => (current.includes(paperId) ? current : [...current, paperId]));
@@ -49,6 +61,7 @@ export function PapersScreen() {
         notificationCount={homeLearner.notificationCount}
         onMenuPress={() => setActiveTab('downloads')}
         onNotificationsPress={() => router.push('/notifications')}
+        title={title}
       />
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -59,7 +72,7 @@ export function PapersScreen() {
           onChangeText={setSearch}
           onFilterPress={() => setIsCategoryFilterActive((current) => !current)}
           onLeftIconPress={() => searchInputRef.current?.focus()}
-          placeholder="Search a past questions..."
+          placeholder={searchPlaceholder}
           value={search}
         />
 
@@ -76,7 +89,7 @@ export function PapersScreen() {
 
         <View style={styles.tabRow}>
           <Pressable accessibilityRole="button" onPress={() => setActiveTab('questions')} style={styles.tabButton}>
-            <Text style={[styles.tabText, activeTab === 'questions' ? styles.activeTabText : undefined]}>Questions</Text>
+            <Text style={[styles.tabText, activeTab === 'questions' ? styles.activeTabText : undefined]}>{primaryTabLabel}</Text>
             {activeTab === 'questions' ? <View style={styles.activeIndicator} /> : null}
           </Pressable>
           <Pressable accessibilityRole="button" onPress={() => setActiveTab('downloads')} style={styles.tabButton}>
@@ -113,6 +126,16 @@ export function PapersScreen() {
 
       <PaperShareSheet onClose={() => setSharePaper(null)} paper={sharePaper} visible={Boolean(sharePaper)} />
     </View>
+  );
+}
+
+export function PapersScreen() {
+  return (
+    <PaperLibraryScreen
+      items={paperItems}
+      searchPlaceholder="Search a past questions..."
+      title="Past Questions"
+    />
   );
 }
 

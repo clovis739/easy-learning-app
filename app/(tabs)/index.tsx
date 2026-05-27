@@ -19,7 +19,6 @@ export default function HomeScreen() {
         initials={homeLearner.initials}
         name={homeLearner.name}
         notificationCount={homeLearner.notificationCount}
-        onDownloadsPress={() => router.push('/downloads')}
         onNotificationsPress={() => router.push('/notifications')}
         welcomeMessage={homeLearner.welcomeMessage}
       />
@@ -67,7 +66,7 @@ export default function HomeScreen() {
         </View>
       </ScrollView>
 
-      <FloatingAssistantButton />
+      <FloatingAssistantButton onPress={() => router.push('/chatbot')} />
     </View>
   );
 }

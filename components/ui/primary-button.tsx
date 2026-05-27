@@ -1,15 +1,17 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 
 import { Color, FontFamily } from '@/constants/theme';
 
 type PrimaryButtonProps = {
   children: ReactNode;
   disabled?: boolean;
+  labelStyle?: StyleProp<TextStyle>;
   onPress: () => void;
+  style?: StyleProp<ViewStyle>;
 };
 
-export function PrimaryButton({ children, disabled = false, onPress }: PrimaryButtonProps) {
+export function PrimaryButton({ children, disabled = false, labelStyle, onPress, style }: PrimaryButtonProps) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -17,10 +19,11 @@ export function PrimaryButton({ children, disabled = false, onPress }: PrimaryBu
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
+        style,
         disabled ? styles.disabled : undefined,
         pressed ? styles.pressed : undefined,
       ]}>
-      <Text style={styles.label}>{children}</Text>
+      <Text style={[styles.label, labelStyle]}>{children}</Text>
     </Pressable>
   );
 }

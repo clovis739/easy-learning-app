@@ -35,7 +35,6 @@ export function CoursesScreen() {
         initials={homeLearner.initials}
         name={homeLearner.name}
         notificationCount={homeLearner.notificationCount}
-        onDownloadsPress={() => router.push('/downloads')}
         onNotificationsPress={() => router.push('/notifications')}
         welcomeMessage={homeLearner.welcomeMessage}
       />

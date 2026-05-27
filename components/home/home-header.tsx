@@ -1,7 +1,8 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome';
+import { router, type Href } from 'expo-router';
 import { Image, type ImageSource } from 'expo-image';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Color, FontFamily } from '@/constants/theme';
@@ -11,19 +12,22 @@ type HomeHeaderProps = {
   initials: string;
   name: string;
   notificationCount?: number;
-  onDownloadsPress?: () => void;
   onNotificationsPress?: () => void;
   welcomeMessage: string;
 };
 
-const menuItems = ['My account', 'Downloads', 'Settings'];
+const menuItems = [
+  { color: '#0B3B79', icon: 'user-circle-o' as const, label: 'Profile', route: '/profile' as Href },
+  { color: '#0B3B79', icon: 'gear' as const, label: 'Settings', route: '/profile-settings' as Href },
+  { color: '#0B3B79', icon: 'question-circle-o' as const, label: 'Help', route: '/help-support' as Href },
+  { color: '#FF3D16', icon: 'sign-out' as const, label: 'Logout', route: '/sign-in' as Href },
+];
 
 export function HomeHeader({
   avatar,
   initials,
   name,
   notificationCount = 0,
-  onDownloadsPress,
   onNotificationsPress,
   welcomeMessage,
 }: HomeHeaderProps) {
@@ -65,8 +69,8 @@ export function HomeHeader({
           accessibilityLabel={isMenuOpen ? 'Close options' : 'More options'}
           accessibilityRole="button"
           onPress={() => setIsMenuOpen((current) => !current)}
-          style={styles.iconButton}>
-          <FontAwesome color={Color.black} name={isMenuOpen ? 'times' : 'ellipsis-v'} size={30} />
+          style={[styles.iconButton, isMenuOpen ? styles.closeButton : undefined]}>
+          <FontAwesome color={Color.black} name={isMenuOpen ? 'times' : 'ellipsis-v'} size={isMenuOpen ? 22 : 30} />
         </Pressable>
       </View>
 
@@ -75,15 +79,20 @@ export function HomeHeader({
           {menuItems.map((item) => (
             <Pressable
               accessibilityRole="button"
-              key={item}
+              key={item.label}
               onPress={() => {
-                if (item === 'Downloads') {
-                  onDownloadsPress?.();
-                  setIsMenuOpen(false);
+                setIsMenuOpen(false);
+
+                if (item.label === 'Logout') {
+                  router.replace(item.route);
+                  return;
                 }
+
+                router.push(item.route);
               }}
               style={styles.menuItem}>
-              <Text style={styles.menuItemText}>{item}</Text>
+              <FontAwesome color={item.color} name={item.icon} size={22} style={styles.menuIcon} />
+              <Text style={[styles.menuItemText, item.label === 'Logout' ? styles.logoutText : undefined]}>{item.label}</Text>
             </Pressable>
           ))}
         </View>
@@ -147,12 +156,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     gap: 16,
+    zIndex: 3,
   },
   iconButton: {
     alignItems: 'center',
     height: 42,
     justifyContent: 'center',
     width: 34,
+  },
+  closeButton: {
+    backgroundColor: '#EDF7FF',
+    borderRadius: 999,
+    height: 50,
+    width: 50,
+    zIndex: 4,
   },
   notificationBadge: {
     alignItems: 'center',
@@ -174,26 +191,37 @@ const styles = StyleSheet.create({
   },
   menu: {
     backgroundColor: Color.background,
-    borderRadius: 12,
-    minWidth: 172,
-    paddingVertical: 8,
-    position: 'absolute',
-    right: 24,
-    shadowColor: Color.black,
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.12,
-    shadowRadius: 16,
-    elevation: 7,
-    top: '78%',
-  },
-  menuItem: {
+    borderRadius: 10,
+    minWidth: 166,
+    marginTop: Platform.OS === 'web' ? 18 : 76,
     paddingHorizontal: 16,
     paddingVertical: 12,
+    position: 'absolute',
+    right: Platform.OS === 'web' ? 18 : 24,
+    shadowColor: Color.black,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.14,
+    shadowRadius: 14,
+    elevation: 9,
+    top: Platform.OS === 'web' ? 108 : '100%',
+    zIndex: 1,
+  },
+  menuItem: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 16,
+    paddingVertical: 9,
+  },
+  menuIcon: {
+    width: 28,
   },
   menuItemText: {
     color: Color.boldText,
-    fontFamily: FontFamily.poppins.medium,
-    fontSize: 14,
-    lineHeight: 20,
+    fontFamily: FontFamily.poppins.regular,
+    fontSize: 18,
+    lineHeight: 26,
+  },
+  logoutText: {
+    color: '#FF3D16',
   },
 });

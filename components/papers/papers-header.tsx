@@ -9,9 +9,10 @@ type PapersHeaderProps = {
   notificationCount?: number;
   onMenuPress: () => void;
   onNotificationsPress: () => void;
+  title: string;
 };
 
-export function PapersHeader({ notificationCount = 0, onMenuPress, onNotificationsPress }: PapersHeaderProps) {
+export function PapersHeader({ notificationCount = 0, onMenuPress, onNotificationsPress, title }: PapersHeaderProps) {
   const insets = useSafeAreaInsets();
 
   return (
@@ -21,7 +22,7 @@ export function PapersHeader({ notificationCount = 0, onMenuPress, onNotificatio
       </Pressable>
 
       <Text numberOfLines={1} style={styles.title}>
-        Past Questions
+        {title}
       </Text>
 
       <View style={styles.actions}>

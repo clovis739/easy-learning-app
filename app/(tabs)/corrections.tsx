@@ -1,10 +1,13 @@
-import { PlaceholderTabScreen } from '@/components/tabs/placeholder-tab-screen';
+import { CorrectionsScreen as CorrectionsTabScreen } from '@/components/papers/corrections-screen';
+import { SubscriptionPlanScreen } from '@/components/subscription/subscription-plan-screen';
+import { useSubscription } from '@/contexts/subscription-context';
 
 export default function CorrectionsScreen() {
-  return (
-    <PlaceholderTabScreen
-      title="Corrections"
-      subtitle="Corrections, explanations, and marked answers will appear here."
-    />
-  );
+  const { hasPremiumAccess } = useSubscription();
+
+  if (!hasPremiumAccess) {
+    return <SubscriptionPlanScreen />;
+  }
+
+  return <CorrectionsTabScreen />;
 }

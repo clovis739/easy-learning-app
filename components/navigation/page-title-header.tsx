@@ -13,9 +13,9 @@ export function PageTitleHeader({ title }: PageTitleHeaderProps) {
   const insets = useSafeAreaInsets();
 
   return (
-    <View style={[styles.header, { paddingTop: insets.top + 42 }]}>
+    <View style={[styles.header, { paddingTop: insets.top + 30 }]}>
       <Pressable accessibilityLabel="Go back" accessibilityRole="button" onPress={() => router.back()} style={styles.backButton}>
-        <FontAwesome color={Color.white} name="long-arrow-left" size={30} />
+        <FontAwesome color={Color.white} name="long-arrow-left" size={10} />
       </Pressable>
 
       <Text numberOfLines={1} style={styles.title}>
@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
     elevation: 6,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingBottom: 34,
+    paddingBottom: 24,
     paddingHorizontal: 24,
     shadowColor: Color.black,
     shadowOffset: { width: 0, height: 8 },
@@ -46,21 +46,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: Color.primary,
     borderRadius: 999,
-    height: 40,
+    height: 26,
     justifyContent: 'center',
-    width: 40,
+    width: 26,
   },
   title: {
     color: Color.black,
     flex: 1,
-    fontFamily: FontFamily.poppins.bold,
-    fontSize: 25,
-    lineHeight: 34,
+    fontFamily: FontFamily.poppins.semiBold,
+    fontSize: 21,
+    lineHeight: 30,
     paddingHorizontal: 18,
     textAlign: 'center',
   },
   rightSpacer: {
-    height: 40,
-    width: 40,
+    height: 26,
+    width: 26,
   },
 });

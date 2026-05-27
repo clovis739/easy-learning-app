@@ -3,9 +3,13 @@ import { Pressable, StyleSheet } from 'react-native';
 
 import { Color } from '@/constants/theme';
 
-export function FloatingAssistantButton() {
+type FloatingAssistantButtonProps = {
+  onPress?: () => void;
+};
+
+export function FloatingAssistantButton({ onPress }: FloatingAssistantButtonProps) {
   return (
-    <Pressable accessibilityLabel="Open assistant" accessibilityRole="button" style={styles.button}>
+    <Pressable accessibilityLabel="Open assistant" accessibilityRole="button" onPress={onPress} style={styles.button}>
       <FontAwesome color={Color.white} name="smile-o" size={34} />
     </Pressable>
   );
