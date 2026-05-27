@@ -9,12 +9,15 @@ import { HomeHeader } from '@/components/home/home-header';
 import { PastQuestionShortcut } from '@/components/home/past-question-shortcut';
 import { homeLearner, pastQuestionCategories, popularCourses } from '@/constants/home';
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences, useAppThemeColors } from '@/contexts/app-preferences-context';
 
 export default function HomeScreen() {
+  const { t } = useAppPreferences();
+  const theme = useAppThemeColors();
   const [openMenuCourseId, setOpenMenuCourseId] = useState<string | null>(null);
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: theme.pageBackground }]}>
       <HomeHeader
         initials={homeLearner.initials}
         name={homeLearner.name}
@@ -27,7 +30,7 @@ export default function HomeScreen() {
         <AdvertisementBanner />
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Past questions</Text>
+          <Text style={[styles.sectionTitle, { color: theme.text }]}>{t('Past questions')}</Text>
           <ScrollView
             contentContainerStyle={styles.shortcutRow}
             horizontal
@@ -51,9 +54,9 @@ export default function HomeScreen() {
 
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Popular courses</Text>
+            <Text style={[styles.sectionTitle, { color: theme.text }]}>{t('Popular courses')}</Text>
             <Text onPress={() => router.push('/courses')} style={styles.viewAll}>
-              View All
+              {t('View All')}
             </Text>
           </View>
           <CourseGrid

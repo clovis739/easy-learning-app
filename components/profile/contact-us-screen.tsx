@@ -4,10 +4,14 @@ import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { PageTitleHeader } from '@/components/navigation/page-title-header';
 import { contactOptions } from '@/constants/profile';
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences, useAppThemeColors } from '@/contexts/app-preferences-context';
 
 export function ContactUsScreen() {
+  const { t } = useAppPreferences();
+  const theme = useAppThemeColors();
+
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: theme.background }]}>
       <PageTitleHeader title="Contact Us" />
       <View style={styles.content}>
         {contactOptions.map((option) => (
@@ -17,7 +21,7 @@ export function ContactUsScreen() {
             onPress={() => Linking.openURL('https://easylearning.example/contact')}
             style={styles.contactRow}>
             <FontAwesome color="#1F45B8" name={option.icon} size={20} />
-            <Text style={styles.label}>{option.label}</Text>
+            <Text style={[styles.label, { color: theme.text }]}>{t(option.label)}</Text>
           </Pressable>
         ))}
       </View>

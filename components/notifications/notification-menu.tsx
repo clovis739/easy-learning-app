@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences } from '@/contexts/app-preferences-context';
 
 type NotificationMenuProps = {
   onDelete: () => void;
@@ -9,18 +10,20 @@ type NotificationMenuProps = {
 };
 
 export function NotificationMenu({ onDelete, onMarkAllRead, onSettings }: NotificationMenuProps) {
+  const { t } = useAppPreferences();
+
   return (
     <View style={styles.menu}>
       <Pressable accessibilityRole="button" onPress={onDelete} style={styles.menuItem}>
-        <Text style={styles.menuText}>Delete</Text>
+        <Text style={styles.menuText}>{t('Delete')}</Text>
       </Pressable>
       <View style={styles.divider} />
       <Pressable accessibilityRole="button" onPress={onMarkAllRead} style={styles.menuItem}>
-        <Text style={styles.menuText}>Mark all as Read</Text>
+        <Text style={styles.menuText}>{t('Mark all as Read')}</Text>
       </Pressable>
       <View style={styles.divider} />
       <Pressable accessibilityRole="button" onPress={onSettings} style={styles.menuItem}>
-        <Text style={styles.menuText}>Settings</Text>
+        <Text style={styles.menuText}>{t('Settings')}</Text>
       </Pressable>
     </View>
   );

@@ -9,6 +9,7 @@ import 'react-native-reanimated';
 import { AppSplashScreen } from '@/components/splash/app-splash-screen';
 import { ResponsiveAppFrame } from '@/components/ui/responsive-app-frame';
 import { FontAsset } from '@/constants/theme';
+import { AppPreferencesProvider, useResolvedAppTheme } from '@/contexts/app-preferences-context';
 import { DownloadedCoursesProvider } from '@/contexts/downloaded-courses-context';
 import { SubscriptionProvider } from '@/contexts/subscription-context';
 import { useColorScheme } from '@/hooks/use-color-scheme';
@@ -22,7 +23,6 @@ export const unstable_settings = {
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
   const [fontsLoaded] = useFonts(FontAsset);
   const [splashFinished, setSplashFinished] = useState(false);
 
@@ -48,7 +48,23 @@ export default function RootLayout() {
   }
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <AppPreferencesProvider>
+      <RootLayoutContent splashFinished={splashFinished} setSplashFinished={setSplashFinished} />
+    </AppPreferencesProvider>
+  );
+}
+
+type RootLayoutContentProps = {
+  setSplashFinished: (value: boolean) => void;
+  splashFinished: boolean;
+};
+
+function RootLayoutContent({ setSplashFinished, splashFinished }: RootLayoutContentProps) {
+  const colorScheme = useColorScheme();
+  const resolvedColorScheme = useResolvedAppTheme() ?? colorScheme;
+
+  return (
+    <ThemeProvider value={resolvedColorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <SubscriptionProvider>
         <DownloadedCoursesProvider>
           <ResponsiveAppFrame>
@@ -99,7 +115,7 @@ export default function RootLayout() {
           </ResponsiveAppFrame>
         </DownloadedCoursesProvider>
       </SubscriptionProvider>
-      <StatusBar style="auto" />
+      <StatusBar style={resolvedColorScheme === 'dark' ? 'light' : 'dark'} />
     </ThemeProvider>
   );
 }

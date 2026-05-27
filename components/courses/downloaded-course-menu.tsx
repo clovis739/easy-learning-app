@@ -2,6 +2,7 @@ import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences } from '@/contexts/app-preferences-context';
 
 type DownloadedCourseMenuProps = {
   onDelete: () => void;
@@ -10,19 +11,21 @@ type DownloadedCourseMenuProps = {
 };
 
 export function DownloadedCourseMenu({ onDelete, onSettings, onShare }: DownloadedCourseMenuProps) {
+  const { t } = useAppPreferences();
+
   return (
     <View style={styles.menu}>
       <Pressable accessibilityRole="button" onPress={onShare} style={styles.item}>
         <FontAwesome color="#5F6775" name="share-alt" size={20} />
-        <Text style={styles.itemText}>Share</Text>
+        <Text style={styles.itemText}>{t('Share')}</Text>
       </Pressable>
       <Pressable accessibilityRole="button" onPress={onSettings} style={styles.item}>
         <FontAwesome color="#5F6775" name="gear" size={20} />
-        <Text style={styles.itemText}>Settings</Text>
+        <Text style={styles.itemText}>{t('Settings')}</Text>
       </Pressable>
       <Pressable accessibilityRole="button" onPress={onDelete} style={styles.item}>
         <FontAwesome color="#FF3B0A" name="trash-o" size={22} />
-        <Text style={[styles.itemText, styles.deleteText]}>Delete</Text>
+        <Text style={[styles.itemText, styles.deleteText]}>{t('Delete')}</Text>
       </Pressable>
     </View>
   );

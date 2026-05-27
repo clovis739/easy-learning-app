@@ -5,6 +5,7 @@ import { PageTitleHeader } from '@/components/navigation/page-title-header';
 import { PrimaryButton } from '@/components/ui/primary-button';
 import { subscriptionPlans } from '@/constants/subscription';
 import { Color, FontFamily, Shadow } from '@/constants/theme';
+import { useAppPreferences, useAppThemeColors } from '@/contexts/app-preferences-context';
 import { type BillingCycle, useSubscription } from '@/contexts/subscription-context';
 
 type SubscriptionPlanScreenProps = {
@@ -12,11 +13,13 @@ type SubscriptionPlanScreenProps = {
 };
 
 export function SubscriptionPlanScreen({ title = 'Subscription Plan' }: SubscriptionPlanScreenProps) {
+  const { t } = useAppPreferences();
+  const theme = useAppThemeColors();
   const { billingCycle, setBillingCycle } = useSubscription();
   const plan = subscriptionPlans[billingCycle];
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: theme.background }]}>
       <PageTitleHeader title={title} />
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -31,24 +34,24 @@ export function SubscriptionPlanScreen({ title = 'Subscription Plan' }: Subscrip
                 onPress={() => setBillingCycle(cycle)}
                 style={[styles.segmentButton, isActive ? styles.segmentButtonActive : undefined]}>
                 <Text style={[styles.segmentLabel, isActive ? styles.segmentLabelActive : undefined]}>
-                  {cycle === 'monthly' ? 'Monthly' : 'Yearly'}
+                  {t(cycle === 'monthly' ? 'Monthly' : 'Yearly')}
                 </Text>
               </Pressable>
             );
           })}
         </View>
 
-        <View style={styles.planCard}>
+        <View style={[styles.planCard, { backgroundColor: theme.card }]}>
           <View style={styles.popularBadge}>
-            <Text style={styles.popularText}>Popular</Text>
+            <Text style={styles.popularText}>{t('Popular')}</Text>
           </View>
 
-          <Text style={styles.planTitle}>{plan.title}</Text>
+          <Text style={[styles.planTitle, { color: theme.text }]}>{t(plan.title)}</Text>
           <View style={styles.priceRow}>
             <Text style={styles.price}>{plan.displayPrice}</Text>
             <Text style={styles.period}>{plan.period}</Text>
           </View>
-          <Text style={styles.savings}>{plan.savings}</Text>
+          <Text style={styles.savings}>{t(plan.savings)}</Text>
 
           <View style={styles.divider} />
 
@@ -56,7 +59,7 @@ export function SubscriptionPlanScreen({ title = 'Subscription Plan' }: Subscrip
             {plan.features.map((feature) => (
               <View key={feature} style={styles.featureRow}>
                 <Text style={styles.bullet}>{'\u2022'}</Text>
-                <Text style={styles.featureText}>{feature}</Text>
+                <Text style={[styles.featureText, { color: theme.text }]}>{t(feature)}</Text>
               </View>
             ))}
           </View>
@@ -64,7 +67,7 @@ export function SubscriptionPlanScreen({ title = 'Subscription Plan' }: Subscrip
           <PrimaryButton labelStyle={styles.chooseLabel} onPress={() => router.push('/premium-payment')} style={styles.chooseButton}>
             Choose Plan
           </PrimaryButton>
-          <Text style={styles.trialText}>Free trial -Valid for 7 days</Text>
+          <Text style={[styles.trialText, { color: theme.text }]}>{t('Free trial -Valid for 7 days')}</Text>
         </View>
       </ScrollView>
     </View>

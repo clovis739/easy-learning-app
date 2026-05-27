@@ -6,6 +6,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences, useAppThemeColors } from '@/contexts/app-preferences-context';
 
 type HomeHeaderProps = {
   avatar?: ImageSource;
@@ -32,10 +33,12 @@ export function HomeHeader({
   welcomeMessage,
 }: HomeHeaderProps) {
   const insets = useSafeAreaInsets();
+  const { t } = useAppPreferences();
+  const theme = useAppThemeColors();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <View style={[styles.header, { paddingTop: insets.top + 24 }]}>
+    <View style={[styles.header, { backgroundColor: theme.background, paddingTop: insets.top + 24 }]}>
       <View style={styles.profile}>
         <View style={styles.avatar}>
           {avatar ? (
@@ -47,8 +50,8 @@ export function HomeHeader({
           )}
         </View>
         <View>
-          <Text style={styles.welcome}>{welcomeMessage}</Text>
-          <Text style={styles.name}>{name}</Text>
+          <Text style={[styles.welcome, { color: theme.mutedText }]}>{t(welcomeMessage)}</Text>
+          <Text style={[styles.name, { color: theme.text }]}>{name}</Text>
         </View>
       </View>
 
@@ -58,7 +61,7 @@ export function HomeHeader({
           accessibilityRole="button"
           onPress={onNotificationsPress}
           style={styles.iconButton}>
-          <FontAwesome color={Color.black} name="bell-o" size={30} />
+          <FontAwesome color={theme.text} name="bell-o" size={30} />
           {notificationCount > 0 ? (
             <View style={styles.notificationBadge}>
               <Text style={styles.notificationBadgeText}>{notificationCount > 99 ? '99+' : notificationCount}</Text>
@@ -70,12 +73,12 @@ export function HomeHeader({
           accessibilityRole="button"
           onPress={() => setIsMenuOpen((current) => !current)}
           style={[styles.iconButton, isMenuOpen ? styles.closeButton : undefined]}>
-          <FontAwesome color={Color.black} name={isMenuOpen ? 'times' : 'ellipsis-v'} size={isMenuOpen ? 22 : 30} />
+          <FontAwesome color={theme.text} name={isMenuOpen ? 'times' : 'ellipsis-v'} size={isMenuOpen ? 22 : 30} />
         </Pressable>
       </View>
 
       {isMenuOpen ? (
-        <View style={styles.menu}>
+        <View style={[styles.menu, { backgroundColor: theme.card }]}>
           {menuItems.map((item) => (
             <Pressable
               accessibilityRole="button"
@@ -92,7 +95,9 @@ export function HomeHeader({
               }}
               style={styles.menuItem}>
               <FontAwesome color={item.color} name={item.icon} size={22} style={styles.menuIcon} />
-              <Text style={[styles.menuItemText, item.label === 'Logout' ? styles.logoutText : undefined]}>{item.label}</Text>
+              <Text style={[styles.menuItemText, { color: theme.text }, item.label === 'Logout' ? styles.logoutText : undefined]}>
+                {t(item.label)}
+              </Text>
             </Pressable>
           ))}
         </View>

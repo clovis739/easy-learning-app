@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences, useAppThemeColors } from '@/contexts/app-preferences-context';
 
 type PageTitleHeaderProps = {
   title: string;
@@ -11,15 +12,17 @@ type PageTitleHeaderProps = {
 
 export function PageTitleHeader({ title }: PageTitleHeaderProps) {
   const insets = useSafeAreaInsets();
+  const { t } = useAppPreferences();
+  const theme = useAppThemeColors();
 
   return (
-    <View style={[styles.header, { paddingTop: insets.top + 30 }]}>
+    <View style={[styles.header, { backgroundColor: theme.background, paddingTop: insets.top + 30 }]}>
       <Pressable accessibilityLabel="Go back" accessibilityRole="button" onPress={() => router.back()} style={styles.backButton}>
         <FontAwesome color={Color.white} name="long-arrow-left" size={10} />
       </Pressable>
 
-      <Text numberOfLines={1} style={styles.title}>
-        {title}
+      <Text numberOfLines={1} style={[styles.title, { color: theme.text }]}>
+        {t(title)}
       </Text>
 
       <View style={styles.rightSpacer} />

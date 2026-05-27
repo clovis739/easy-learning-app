@@ -3,6 +3,7 @@ import { StyleSheet, Switch, Text, View } from 'react-native';
 
 import { PageTitleHeader } from '@/components/navigation/page-title-header';
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences, useAppThemeColors } from '@/contexts/app-preferences-context';
 
 const sections = [
   { title: 'Common', items: ['General Notification', 'Sound', 'Vibrate'] },
@@ -11,6 +12,8 @@ const sections = [
 ];
 
 export function NotificationSettingsScreen() {
+  const { t } = useAppPreferences();
+  const theme = useAppThemeColors();
   const [settings, setSettings] = useState<Record<string, boolean>>({
     'General Notification': true,
     Sound: true,
@@ -21,15 +24,15 @@ export function NotificationSettingsScreen() {
   });
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: theme.background }]}>
       <PageTitleHeader title="Notifications" />
       <View style={styles.content}>
         {sections.map((section) => (
           <View key={section.title} style={styles.section}>
-            <Text style={styles.heading}>{section.title}</Text>
+            <Text style={[styles.heading, { color: theme.text }]}>{t(section.title)}</Text>
             {section.items.map((item) => (
               <View key={item} style={styles.row}>
-                <Text style={styles.label}>{item}</Text>
+                <Text style={[styles.label, { color: theme.text }]}>{t(item)}</Text>
                 <Switch
                   onValueChange={(value) => setSettings((current) => ({ ...current, [item]: value }))}
                   thumbColor={Color.white}

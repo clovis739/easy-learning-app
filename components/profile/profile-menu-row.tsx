@@ -2,6 +2,7 @@ import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences, useAppThemeColors } from '@/contexts/app-preferences-context';
 
 type ProfileMenuRowProps = {
   danger?: boolean;
@@ -12,13 +13,16 @@ type ProfileMenuRowProps = {
 };
 
 export function ProfileMenuRow({ danger = false, icon, onPress, title, value }: ProfileMenuRowProps) {
+  const { t } = useAppPreferences();
+  const theme = useAppThemeColors();
+
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={styles.row}>
-      <View style={styles.iconCircle}>
+    <Pressable accessibilityRole="button" onPress={onPress} style={[styles.row, { borderBottomColor: theme.border }]}>
+      <View style={[styles.iconCircle, { backgroundColor: theme.iconSurface }]}>
         <FontAwesome color={danger ? '#FF3B0A' : Color.primary} name={icon} size={24} />
       </View>
-      <Text style={[styles.title, danger ? styles.dangerText : undefined]}>{title}</Text>
-      {value ? <Text style={styles.value}>{value}</Text> : null}
+      <Text style={[styles.title, { color: theme.text }, danger ? styles.dangerText : undefined]}>{t(title)}</Text>
+      {value ? <Text style={styles.value}>{t(value)}</Text> : null}
       <FontAwesome color={Color.primary} name="angle-right" size={28} />
     </Pressable>
   );

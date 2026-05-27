@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences, useAppThemeColors } from '@/contexts/app-preferences-context';
 
 type PapersHeaderProps = {
   notificationCount?: number;
@@ -14,15 +15,17 @@ type PapersHeaderProps = {
 
 export function PapersHeader({ notificationCount = 0, onMenuPress, onNotificationsPress, title }: PapersHeaderProps) {
   const insets = useSafeAreaInsets();
+  const { t } = useAppPreferences();
+  const theme = useAppThemeColors();
 
   return (
-    <View style={[styles.header, { paddingTop: insets.top + 42 }]}>
+    <View style={[styles.header, { backgroundColor: theme.background, paddingTop: insets.top + 42 }]}>
       <Pressable accessibilityLabel="Go back" accessibilityRole="button" onPress={() => router.back()} style={styles.backButton}>
         <FontAwesome color={Color.white} name="long-arrow-left" size={30} />
       </Pressable>
 
-      <Text numberOfLines={1} style={styles.title}>
-        {title}
+      <Text numberOfLines={1} style={[styles.title, { color: theme.text }]}>
+        {t(title)}
       </Text>
 
       <View style={styles.actions}>
@@ -31,11 +34,11 @@ export function PapersHeader({ notificationCount = 0, onMenuPress, onNotificatio
           accessibilityRole="button"
           onPress={onNotificationsPress}
           style={styles.iconButton}>
-          <FontAwesome color={Color.black} name="bell-o" size={30} />
+          <FontAwesome color={theme.text} name="bell-o" size={30} />
           {notificationCount > 0 ? <View style={styles.notificationDot} /> : null}
         </Pressable>
         <Pressable accessibilityLabel="Open paper options" accessibilityRole="button" onPress={onMenuPress} style={styles.iconButton}>
-          <FontAwesome color={Color.black} name="ellipsis-v" size={30} />
+          <FontAwesome color={theme.text} name="ellipsis-v" size={30} />
         </Pressable>
       </View>
     </View>

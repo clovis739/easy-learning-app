@@ -5,55 +5,62 @@ import { useState } from 'react';
 
 import { PageTitleHeader } from '@/components/navigation/page-title-header';
 import { Color, FontFamily } from '@/constants/theme';
+import { type AppThemeMode, useAppPreferences, useAppThemeColors } from '@/contexts/app-preferences-context';
 
-const themeOptions = ['Default', 'Dark mode', 'Light mode'] as const;
+const themeOptions: { id: AppThemeMode; label: string }[] = [
+  { id: 'system', label: 'Default' },
+  { id: 'dark', label: 'Dark mode' },
+  { id: 'light', label: 'Light mode' },
+];
 
 export function AppAppearanceScreen() {
+  const { setThemeMode, t, themeLabel, themeMode } = useAppPreferences();
+  const theme = useAppThemeColors();
   const [isThemeOpen, setIsThemeOpen] = useState(false);
-  const [selectedTheme, setSelectedTheme] = useState<(typeof themeOptions)[number]>('Default');
-  const [pendingTheme, setPendingTheme] = useState(selectedTheme);
+  const [pendingTheme, setPendingTheme] = useState<AppThemeMode>(themeMode);
 
   function openThemeModal() {
-    setPendingTheme(selectedTheme);
+    setPendingTheme(themeMode);
     setIsThemeOpen(true);
   }
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: theme.background }]}>
       <PageTitleHeader title="App Appearance" />
       <View style={styles.content}>
         <Pressable accessibilityRole="button" onPress={openThemeModal} style={styles.row}>
-          <Text style={styles.label}>Theme</Text>
+          <Text style={[styles.label, { color: theme.text }]}>{t('Theme')}</Text>
+          <Text style={styles.value}>{t(themeLabel)}</Text>
           <FontAwesome color="#53627A" name="angle-right" size={26} />
         </Pressable>
         <Pressable accessibilityRole="button" onPress={() => router.push('/app-language')} style={styles.row}>
-          <Text style={styles.label}>App Language</Text>
+          <Text style={[styles.label, { color: theme.text }]}>{t('App Language')}</Text>
           <FontAwesome color="#53627A" name="angle-right" size={26} />
         </Pressable>
       </View>
 
       <Modal animationType="slide" onRequestClose={() => setIsThemeOpen(false)} transparent visible={isThemeOpen}>
         <View style={styles.modalBackdrop}>
-          <View style={styles.sheet}>
-            <Text style={styles.sheetTitle}>Choose Theme</Text>
+          <View style={[styles.sheet, { backgroundColor: theme.background }]}>
+            <Text style={[styles.sheetTitle, { color: theme.text }]}>{t('Choose Theme')}</Text>
             {themeOptions.map((option) => (
-              <Pressable accessibilityRole="button" key={option} onPress={() => setPendingTheme(option)} style={styles.optionRow}>
-                <Text style={styles.optionText}>{option}</Text>
-                <FontAwesome color={Color.primary} name={pendingTheme === option ? 'dot-circle-o' : 'circle-o'} size={22} />
+              <Pressable accessibilityRole="button" key={option.id} onPress={() => setPendingTheme(option.id)} style={styles.optionRow}>
+                <Text style={[styles.optionText, { color: theme.text }]}>{t(option.label)}</Text>
+                <FontAwesome color={Color.primary} name={pendingTheme === option.id ? 'dot-circle-o' : 'circle-o'} size={22} />
               </Pressable>
             ))}
             <View style={styles.actions}>
               <Pressable accessibilityRole="button" onPress={() => setIsThemeOpen(false)} style={styles.cancelButton}>
-                <Text style={styles.cancelText}>Cancel</Text>
+                <Text style={styles.cancelText}>{t('Cancel')}</Text>
               </Pressable>
               <Pressable
                 accessibilityRole="button"
                 onPress={() => {
-                  setSelectedTheme(pendingTheme);
+                  setThemeMode(pendingTheme);
                   setIsThemeOpen(false);
                 }}
                 style={styles.okButton}>
-                <Text style={styles.okText}>Ok</Text>
+                <Text style={styles.okText}>{t('Ok')}</Text>
               </Pressable>
             </View>
           </View>
@@ -83,6 +90,13 @@ const styles = StyleSheet.create({
     fontFamily: FontFamily.poppins.semiBold,
     fontSize: 16,
     lineHeight: 24,
+  },
+  value: {
+    color: '#9EA7FF',
+    fontFamily: FontFamily.poppins.medium,
+    fontSize: 14,
+    lineHeight: 20,
+    marginRight: 12,
   },
   modalBackdrop: {
     backgroundColor: 'rgba(0, 0, 0, 0.25)',

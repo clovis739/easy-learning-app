@@ -2,6 +2,7 @@ import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { ActivityIndicator, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences } from '@/contexts/app-preferences-context';
 import type { PaymentStatus } from '@/contexts/subscription-context';
 
 type PaymentStatusModalProps = {
@@ -17,6 +18,7 @@ const statusCopy = {
 };
 
 export function PaymentStatusModal({ onClose, status, visible }: PaymentStatusModalProps) {
+  const { t } = useAppPreferences();
   const isPending = status === 'pending';
   const isFailed = status === 'failed';
 
@@ -31,7 +33,7 @@ export function PaymentStatusModal({ onClose, status, visible }: PaymentStatusMo
               <FontAwesome color={Color.white} name={isFailed ? 'times' : 'check'} size={72} />
             )}
           </View>
-          <Text style={styles.message}>{statusCopy[status]}</Text>
+          <Text style={styles.message}>{t(statusCopy[status])}</Text>
         </Pressable>
       </Pressable>
     </Modal>

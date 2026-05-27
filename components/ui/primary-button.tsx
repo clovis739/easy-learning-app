@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences } from '@/contexts/app-preferences-context';
 
 type PrimaryButtonProps = {
   children: ReactNode;
@@ -12,6 +13,8 @@ type PrimaryButtonProps = {
 };
 
 export function PrimaryButton({ children, disabled = false, labelStyle, onPress, style }: PrimaryButtonProps) {
+  const { t } = useAppPreferences();
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -23,7 +26,7 @@ export function PrimaryButton({ children, disabled = false, labelStyle, onPress,
         disabled ? styles.disabled : undefined,
         pressed ? styles.pressed : undefined,
       ]}>
-      <Text style={[styles.label, labelStyle]}>{children}</Text>
+      <Text style={[styles.label, labelStyle]}>{typeof children === 'string' ? t(children) : children}</Text>
     </Pressable>
   );
 }

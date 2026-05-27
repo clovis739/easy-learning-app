@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { PageTitleHeader } from '@/components/navigation/page-title-header';
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences, useAppThemeColors } from '@/contexts/app-preferences-context';
 
 const faqItems = [
   {
@@ -19,23 +20,25 @@ const faqItems = [
 ];
 
 export function FaqScreen() {
+  const { t } = useAppPreferences();
+  const theme = useAppThemeColors();
   const [openQuestion, setOpenQuestion] = useState(faqItems[0].question);
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: theme.background }]}>
       <PageTitleHeader title="FAQ" />
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <Text style={styles.title}>Frequently Asked Questions</Text>
+        <Text style={[styles.title, { color: theme.text }]}>{t('Frequently Asked Questions')}</Text>
         {faqItems.map((item) => {
           const isOpen = openQuestion === item.question;
 
           return (
             <View key={item.question} style={styles.item}>
               <Pressable accessibilityRole="button" onPress={() => setOpenQuestion(isOpen ? '' : item.question)} style={styles.questionRow}>
-                <Text style={styles.question}>{item.question}</Text>
+                <Text style={[styles.question, { color: theme.text }]}>{t(item.question)}</Text>
                 <FontAwesome color={Color.primary} name={isOpen ? 'minus-circle' : 'plus-circle'} size={22} />
               </Pressable>
-              {isOpen ? <Text style={styles.answer}>{item.answer}</Text> : null}
+              {isOpen ? <Text style={[styles.answer, { color: theme.text }]}>{t(item.answer)}</Text> : null}
             </View>
           );
         })}

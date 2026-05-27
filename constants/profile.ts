@@ -8,6 +8,7 @@ export const profileUser = {
 export const profileMenuItems = [
   { id: 'edit-profile', title: 'Edit Profile', icon: 'user-o', route: '/edit-profile' },
   { id: 'account-security', title: 'Account & Security', icon: 'shield', route: '/account-security' },
+  { id: 'notifications', title: 'Notifications', icon: 'bell-o', route: '/notification-settings' },
   { id: 'language', title: 'Languages', icon: 'globe', value: 'English', route: '/app-language' },
   { id: 'contact-us', title: 'Contact Us', icon: 'headphones', route: '/contact-us' },
   { id: 'invite-friends', title: 'Invite Your friends', icon: 'gift', route: '/invite-friends' },

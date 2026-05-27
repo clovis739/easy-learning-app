@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences } from '@/contexts/app-preferences-context';
 
 type FontAwesomeName = React.ComponentProps<typeof FontAwesome>['name'];
 
@@ -37,10 +38,12 @@ export const SearchField = forwardRef<TextInput, SearchFieldProps>(function Sear
   },
   ref,
 ) {
+  const { t } = useAppPreferences();
+
   return (
     <View style={[styles.searchBar, containerStyle]}>
       <Pressable
-        accessibilityLabel="Focus search"
+        accessibilityLabel={t('Focus search')}
         accessibilityRole="button"
         onPress={onLeftIconPress}
         style={styles.iconButton}>
@@ -49,13 +52,14 @@ export const SearchField = forwardRef<TextInput, SearchFieldProps>(function Sear
 
       <TextInput
         ref={ref}
+        {...props}
+        placeholder={typeof props.placeholder === 'string' ? t(props.placeholder) : props.placeholder}
         placeholderTextColor={placeholderTextColor}
         style={[styles.input, style]}
-        {...props}
       />
 
       <Pressable
-        accessibilityLabel={isFilterActive ? 'Disable filter' : 'Enable filter'}
+        accessibilityLabel={isFilterActive ? t('Disable filter') : t('Enable filter')}
         accessibilityRole="button"
         onPress={onFilterPress}
         style={[styles.iconButton, isFilterActive ? styles.activeFilter : undefined]}>

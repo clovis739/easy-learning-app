@@ -1,23 +1,24 @@
 import type { ReactNode } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
-import { Color } from '@/constants/theme';
+import { useAppThemeColors } from '@/contexts/app-preferences-context';
 
 type ResponsiveAppFrameProps = {
   children: ReactNode;
 };
 
 export function ResponsiveAppFrame({ children }: ResponsiveAppFrameProps) {
+  const theme = useAppThemeColors();
+
   return (
-    <View style={styles.outer}>
-      <View style={styles.inner}>{children}</View>
+    <View style={[styles.outer, { backgroundColor: Platform.OS === 'web' ? theme.pageBackground : theme.background }]}>
+      <View style={[styles.inner, { backgroundColor: theme.background }]}>{children}</View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   outer: {
-    backgroundColor: Platform.OS === 'web' ? '#F4F7FB' : Color.background,
     flex: 1,
     ...(Platform.OS === 'web'
       ? {
@@ -28,7 +29,6 @@ const styles = StyleSheet.create({
       : undefined),
   },
   inner: {
-    backgroundColor: Color.background,
     flex: 1,
     width: '100%',
     ...(Platform.OS === 'web'

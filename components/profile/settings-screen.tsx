@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { PageTitleHeader } from '@/components/navigation/page-title-header';
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences, useAppThemeColors } from '@/contexts/app-preferences-context';
 
 const settingsItems = [
   { title: 'Profile', icon: 'user-circle-o', route: '/edit-profile' },
@@ -14,17 +15,20 @@ const settingsItems = [
 ] as const;
 
 export function SettingsScreen() {
+  const { t } = useAppPreferences();
+  const theme = useAppThemeColors();
+
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: theme.background }]}>
       <PageTitleHeader title="Settings" />
       <View style={styles.content}>
         {settingsItems.map((item) => (
           <Pressable accessibilityRole="button" key={item.title} onPress={() => router.push(item.route)} style={styles.row}>
-            <View style={styles.iconCircle}>
+            <View style={[styles.iconCircle, { backgroundColor: theme.iconSurface }]}>
               <FontAwesome color={'danger' in item && item.danger ? '#FF3B0A' : Color.primary} name={item.icon} size={19} />
             </View>
-            <Text style={[styles.label, 'danger' in item && item.danger ? styles.dangerText : undefined]}>
-              {item.title}
+            <Text style={[styles.label, { color: theme.text }, 'danger' in item && item.danger ? styles.dangerText : undefined]}>
+              {t(item.title)}
             </Text>
             <FontAwesome color={Color.primary} name="angle-right" size={24} />
           </Pressable>
@@ -35,8 +39,10 @@ export function SettingsScreen() {
 }
 
 export function RateUsScreen() {
+  const theme = useAppThemeColors();
+
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: theme.background }]}>
       <PageTitleHeader title="Rate Us" />
     </View>
   );

@@ -6,19 +6,22 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ProfileMenuRow } from '@/components/profile/profile-menu-row';
 import { profileMenuItems, profileUser } from '@/constants/profile';
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences, useAppThemeColors } from '@/contexts/app-preferences-context';
 
 export function ProfileScreen() {
   const insets = useSafeAreaInsets();
+  const { languageLabel } = useAppPreferences();
+  const theme = useAppThemeColors();
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: theme.background }]}>
       <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + 30 }]} showsVerticalScrollIndicator={false}>
-        <Text style={styles.pageTitle}>Profile</Text>
+        <Text style={[styles.pageTitle, { color: theme.text }]}>Profile</Text>
 
-        <View style={styles.hero}>
+        <View style={[styles.hero, { borderBottomColor: theme.border }]}>
           <Image contentFit="cover" source={profileUser.avatar} style={styles.avatar} />
-          <Text style={styles.name}>{profileUser.name}</Text>
-          <Text style={styles.email}>{profileUser.email}</Text>
+          <Text style={[styles.name, { color: theme.text }]}>{profileUser.name}</Text>
+          <Text style={[styles.email, { color: theme.mutedText }]}>{profileUser.email}</Text>
         </View>
 
         <View style={styles.menu}>
@@ -28,7 +31,7 @@ export function ProfileScreen() {
               key={item.id}
               onPress={() => router.push(item.route)}
               title={item.title}
-              value={'value' in item ? item.value : undefined}
+              value={item.id === 'language' ? languageLabel : undefined}
             />
           ))}
           <ProfileMenuRow danger icon="sign-out" onPress={() => router.replace('/sign-in')} title="Log Out" />

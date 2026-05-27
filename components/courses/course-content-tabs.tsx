@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { courseContentTabs, type CourseContentTab } from '@/constants/course-content';
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences } from '@/contexts/app-preferences-context';
 
 type CourseContentTabsProps = {
   activeTab: CourseContentTab;
@@ -9,6 +10,8 @@ type CourseContentTabsProps = {
 };
 
 export function CourseContentTabs({ activeTab, onTabChange }: CourseContentTabsProps) {
+  const { t } = useAppPreferences();
+
   return (
     <View style={styles.row}>
       {courseContentTabs.map((tab) => {
@@ -20,7 +23,7 @@ export function CourseContentTabs({ activeTab, onTabChange }: CourseContentTabsP
             key={tab.key}
             onPress={() => onTabChange(tab.key)}
             style={[styles.tab, isActive ? styles.activeTab : undefined]}>
-            <Text style={[styles.label, isActive ? styles.activeLabel : undefined]}>{tab.label}</Text>
+            <Text style={[styles.label, isActive ? styles.activeLabel : undefined]}>{t(tab.label)}</Text>
           </Pressable>
         );
       })}

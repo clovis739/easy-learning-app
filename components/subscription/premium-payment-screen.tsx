@@ -9,9 +9,12 @@ import { PaymentStatusModal } from '@/components/subscription/payment-status-mod
 import { PrimaryButton } from '@/components/ui/primary-button';
 import { paymentMethods, subscriptionPlans, validateCameroonMobileMoneyPhone } from '@/constants/subscription';
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences, useAppThemeColors } from '@/contexts/app-preferences-context';
 import { useSubscription } from '@/contexts/subscription-context';
 
 export function PremiumPaymentScreen() {
+  const { t } = useAppPreferences();
+  const theme = useAppThemeColors();
   const [cardName, setCardName] = useState('JOHN DOE');
   const [cardNumber, setCardNumber] = useState('****  -  ****  -  ****  -  ****');
   const [expiryDate, setExpiryDate] = useState('06/12/2024');
@@ -70,7 +73,7 @@ export function PremiumPaymentScreen() {
   };
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: theme.background }]}>
       <PageTitleHeader title="Premium Plan" />
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -96,7 +99,7 @@ export function PremiumPaymentScreen() {
 
         {selectedMethod.acceptsCard ? (
           <View style={styles.formBlock}>
-            <Text style={styles.sectionLabel}>NAME ON CARD</Text>
+            <Text style={[styles.sectionLabel, { color: theme.text }]}>{t('NAME ON CARD')}</Text>
 
             <View style={styles.underlinedInputRow}>
               <FontAwesome color="#3D3D3D" name="user-o" size={24} />
@@ -119,28 +122,28 @@ export function PremiumPaymentScreen() {
               onPress={() => setSaveDetails((current) => !current)}
               style={styles.saveRow}>
               <FontAwesome color={saveDetails ? Color.primary : '#AFAFAF'} name={saveDetails ? 'check-circle-o' : 'circle-o'} size={28} />
-              <Text style={styles.saveText}>Save my details for future purchase</Text>
+              <Text style={[styles.saveText, { color: theme.text }]}>{t('Save my details for future purchase')}</Text>
             </Pressable>
 
             <Pressable accessibilityRole="button" onPress={addNewCard} style={styles.addCardRow}>
               <View style={styles.addBox}>
                 <Text style={styles.addIcon}>+</Text>
               </View>
-              <Text style={styles.addText}>Add new credit or debit card</Text>
+              <Text style={[styles.addText, { color: theme.text }]}>{t('Add new credit or debit card')}</Text>
             </Pressable>
           </View>
         ) : (
           <View style={styles.mobileMoneyBlock}>
             <Image contentFit="contain" source={selectedMethod.image} style={styles.largeProviderLogo} />
-            <LabeledInput label="Name :" onChangeText={setMobileName} placeholder="Name" value={mobileName} />
-            <LabeledInput keyboardType="phone-pad" label="Tel :" onChangeText={setMobilePhone} placeholder="+237" value={mobilePhone} />
-            {phoneValidation.error ? <Text style={styles.validationError}>{phoneValidation.error}</Text> : null}
+            <LabeledInput label={t('Name')} onChangeText={setMobileName} placeholder={t('Name')} value={mobileName} />
+            <LabeledInput keyboardType="phone-pad" label={t('Tel')} onChangeText={setMobilePhone} placeholder="+237" value={mobilePhone} />
+            {phoneValidation.error ? <Text style={styles.validationError}>{t(phoneValidation.error)}</Text> : null}
           </View>
         )}
 
         <View style={styles.buttonWrap}>
           <PrimaryButton disabled={!canConfirmPayment} labelStyle={styles.confirmLabel} onPress={confirmPayment} style={styles.confirmButton}>
-            Confirm Payment of {plan.paymentAmount}
+            {t('Confirm Payment of')} {plan.paymentAmount}
           </PrimaryButton>
         </View>
       </ScrollView>
@@ -158,9 +161,11 @@ type DateFieldProps = {
 };
 
 function DateField({ onChangeText, value }: DateFieldProps) {
+  const { t } = useAppPreferences();
+
   return (
     <View style={styles.dateField}>
-      <Text style={styles.dateLabel}>Validation date</Text>
+      <Text style={styles.dateLabel}>{t('Validation date')}</Text>
       <View style={styles.dateInputRow}>
         <FontAwesome color="#808080" name="calendar-o" size={24} />
         <TextInput keyboardType="numbers-and-punctuation" onChangeText={onChangeText} value={value} style={styles.dateInput} />
@@ -180,7 +185,7 @@ type LabeledInputProps = {
 function LabeledInput({ keyboardType = 'default', label, onChangeText, placeholder, value }: LabeledInputProps) {
   return (
     <View style={styles.labeledInputRow}>
-      <Text style={styles.labeledInputLabel}>{label}</Text>
+      <Text style={styles.labeledInputLabel}>{label} :</Text>
       <TextInput
         keyboardType={keyboardType}
         onChangeText={onChangeText}

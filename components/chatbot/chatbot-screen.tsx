@@ -1,10 +1,12 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences, useAppThemeColors } from '@/contexts/app-preferences-context';
 
 type ChatMessage = {
   id: string;
@@ -17,6 +19,8 @@ const sampleAnswer =
 
 export function ChatbotScreen() {
   const insets = useSafeAreaInsets();
+  const { t } = useAppPreferences();
+  const theme = useAppThemeColors();
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const hasMessages = messages.length > 0;
@@ -37,26 +41,26 @@ export function ChatbotScreen() {
   };
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.screen}>
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[styles.screen, { backgroundColor: theme.pageBackground }]}>
       <View style={[styles.header, { paddingTop: insets.top + 14 }]}>
         <Pressable accessibilityLabel="Go back" accessibilityRole="button" onPress={() => router.back()} style={styles.headerButton}>
           <FontAwesome color={Color.white} name="long-arrow-left" size={20} />
         </Pressable>
 
         <View style={styles.titleBlock}>
-          <Text style={styles.title}>EasyLeaning AI</Text>
-          <Text style={styles.subtitle}>Powered by GPT-4</Text>
+          <Text style={styles.title}>{t('EasyLeaning AI')}</Text>
+          <Text style={styles.subtitle}>{t('Powered by GPT-4')}</Text>
         </View>
 
         <View style={styles.headerButton}>
-          <FontAwesome color={Color.white} name="smile-o" size={24} />
+          <Image contentFit="contain" source={require('@/assets/icons/Chatbot.png')} style={styles.headerBotIcon} />
         </View>
       </View>
 
       <View style={styles.body}>
         {hasMessages ? (
           <ScrollView contentContainerStyle={styles.messagesContent} showsVerticalScrollIndicator={false}>
-            <Text style={styles.datePill}>Today</Text>
+            <Text style={styles.datePill}>{t('Today')}</Text>
             {messages.map((message, index) => (
               <View key={message.id} style={styles.messageGroup}>
                 <View style={[styles.bubble, message.role === 'user' ? styles.userBubble : styles.assistantBubble]}>
@@ -71,9 +75,9 @@ export function ChatbotScreen() {
         ) : (
           <View style={styles.emptyState}>
             <View style={styles.botCircle}>
-              <FontAwesome color={Color.white} name="smile-o" size={94} />
+              <Image contentFit="contain" source={require('@/assets/icons/Chatbot.png')} style={styles.emptyBotIcon} />
             </View>
-            <Text style={styles.emptyTitle}>Demandez quelque chose à{'\n'}EasyLearning AI</Text>
+            <Text style={[styles.emptyTitle, { color: theme.text }]}>{t('Demandez quelque chose à\nEasyLearning AI')}</Text>
           </View>
         )}
       </View>
@@ -83,14 +87,14 @@ export function ChatbotScreen() {
           <TextInput
             multiline
             onChangeText={setInput}
-            placeholder="Message"
+            placeholder={t('Message')}
             placeholderTextColor="#B8B8B8"
             style={styles.input}
             value={input}
           />
         </View>
         <Pressable
-          accessibilityLabel="Send message"
+          accessibilityLabel={t('Send message')}
           accessibilityRole="button"
           disabled={!input.trim()}
           onPress={sendMessage}
@@ -134,6 +138,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: 34,
   },
+  headerBotIcon: {
+    height: 28,
+    width: 28,
+  },
   titleBlock: {
     alignItems: 'center',
     flex: 1,
@@ -169,6 +177,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 78,
     width: 180,
+  },
+  emptyBotIcon: {
+    height: 104,
+    width: 104,
   },
   emptyTitle: {
     color: Color.black,

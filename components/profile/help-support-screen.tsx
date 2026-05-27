@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { PageTitleHeader } from '@/components/navigation/page-title-header';
 import { helpOptions } from '@/constants/profile';
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences, useAppThemeColors } from '@/contexts/app-preferences-context';
 
 const helpRoutes: Record<string, Href> = {
   FAQ: '/faq',
@@ -15,8 +16,11 @@ const helpRoutes: Record<string, Href> = {
 };
 
 export function HelpSupportScreen() {
+  const { t } = useAppPreferences();
+  const theme = useAppThemeColors();
+
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: theme.background }]}>
       <PageTitleHeader title="Help & Support" />
       <View style={styles.content}>
         {helpOptions.map((item) => (
@@ -25,7 +29,7 @@ export function HelpSupportScreen() {
             key={item}
             onPress={() => router.push(helpRoutes[item])}
             style={styles.row}>
-            <Text style={styles.label}>{item}</Text>
+            <Text style={[styles.label, { color: theme.text }]}>{t(item)}</Text>
             <FontAwesome color={Color.primary} name="angle-right" size={28} />
           </Pressable>
         ))}

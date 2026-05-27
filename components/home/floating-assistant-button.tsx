@@ -1,4 +1,4 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
+import { Image } from 'expo-image';
 import { Pressable, StyleSheet } from 'react-native';
 
 import { Color } from '@/constants/theme';
@@ -10,7 +10,7 @@ type FloatingAssistantButtonProps = {
 export function FloatingAssistantButton({ onPress }: FloatingAssistantButtonProps) {
   return (
     <Pressable accessibilityLabel="Open assistant" accessibilityRole="button" onPress={onPress} style={styles.button}>
-      <FontAwesome color={Color.white} name="smile-o" size={34} />
+      <Image contentFit="contain" source={require('@/assets/icons/Chatbot.png')} style={styles.icon} />
     </Pressable>
   );
 }
@@ -31,5 +31,9 @@ const styles = StyleSheet.create({
     shadowRadius: 12,
     width: 76,
     elevation: 8,
+  },
+  icon: {
+    height: 42,
+    width: 42,
   },
 });

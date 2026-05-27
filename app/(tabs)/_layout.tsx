@@ -4,13 +4,17 @@ import React from 'react';
 import { HapticTab } from '@/components/haptic-tab';
 import { TabBarIcon } from '@/components/tabs/tab-bar-icon';
 import { Color, FontFamily } from '@/constants/theme';
+import { useAppPreferences, useAppThemeColors } from '@/contexts/app-preferences-context';
 
 export default function TabLayout() {
+  const { t } = useAppPreferences();
+  const theme = useAppThemeColors();
+
   return (
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: Color.primary,
-        tabBarInactiveTintColor: Color.boldText,
+        tabBarInactiveTintColor: theme.text,
         animation: 'shift',
         transitionSpec: {
           animation: 'timing',
@@ -26,8 +30,8 @@ export default function TabLayout() {
           lineHeight: 18,
         },
         tabBarStyle: {
-          backgroundColor: Color.background,
-          borderTopColor: '#EFEFEF',
+          backgroundColor: theme.background,
+          borderTopColor: theme.border,
           height: 86,
           paddingBottom: 12,
           paddingTop: 10,
@@ -36,13 +40,13 @@ export default function TabLayout() {
           position: 'relative',
         },
         sceneStyle: {
-          backgroundColor: Color.background,
+          backgroundColor: theme.background,
         },
       }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: t('Home'),
           tabBarIcon: ({ color, focused }) => (
             <TabBarIcon color={color} focused={focused} name="house.fill" />
           ),
@@ -51,7 +55,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="courses"
         options={{
-          title: 'Courses',
+          title: t('Courses'),
           tabBarIcon: ({ color, focused }) => (
             <TabBarIcon color={color} focused={focused} name="book.fill" />
           ),
@@ -60,7 +64,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="papers"
         options={{
-          title: 'Papers',
+          title: t('Papers'),
           tabBarIcon: ({ color, focused }) => (
             <TabBarIcon color={color} focused={focused} name="doc.text.fill" />
           ),
@@ -69,7 +73,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="corrections"
         options={{
-          title: 'Corrections',
+          title: t('Corrections'),
           tabBarIcon: ({ color, focused }) => (
             <TabBarIcon color={color} focused={focused} name="checkmark.seal.fill" />
           ),
@@ -78,7 +82,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
+          title: t('Profile'),
           tabBarIcon: ({ color, focused }) => (
             <TabBarIcon color={color} focused={focused} name="person.fill" />
           ),
